@@ -80,6 +80,8 @@
             this.screenStartToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.backgroundToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.deprecatedPiecesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
+            this.snapToGridToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.optionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.showMissingPiecesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.sepMissingPieces = new System.Windows.Forms.ToolStripSeparator();
@@ -91,6 +93,7 @@
             this.styleManagerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.helpToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.checkForUpdatesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.aboutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.picLevel = new System.Windows.Forms.PictureBox();
             this.tabProperties = new System.Windows.Forms.TabControl();
             this.tabGlobals = new System.Windows.Forms.TabPage();
@@ -292,9 +295,6 @@
             this.btnNextLevel = new System.Windows.Forms.Button();
             this.lblLevel = new System.Windows.Forms.Label();
             this.txtFocus = new NLEditor.FocusTextBox();
-            this.aboutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
-            this.snapToGridToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLevel)).BeginInit();
             this.tabProperties.SuspendLayout();
@@ -417,16 +417,17 @@
             this.openRecentToolStripMenuItem.Name = "openRecentToolStripMenuItem";
             this.openRecentToolStripMenuItem.Size = new System.Drawing.Size(354, 34);
             this.openRecentToolStripMenuItem.Text = "Open Recent";
+            this.openRecentToolStripMenuItem.MouseEnter += new System.EventHandler(this.openRecentToolStripMenuItem_MouseEnter);
             // 
             // openRecentSeparator
             // 
             this.openRecentSeparator.Name = "openRecentSeparator";
-            this.openRecentSeparator.Size = new System.Drawing.Size(259, 6);
+            this.openRecentSeparator.Size = new System.Drawing.Size(267, 6);
             // 
             // clearRecentLevelsToolStripMenuItem
             // 
             this.clearRecentLevelsToolStripMenuItem.Name = "clearRecentLevelsToolStripMenuItem";
-            this.clearRecentLevelsToolStripMenuItem.Size = new System.Drawing.Size(262, 34);
+            this.clearRecentLevelsToolStripMenuItem.Size = new System.Drawing.Size(270, 34);
             this.clearRecentLevelsToolStripMenuItem.Text = "Clear Recent Levels";
             this.clearRecentLevelsToolStripMenuItem.Click += new System.EventHandler(this.clearRecentLevelsToolStripMenuItem_Click);
             // 
@@ -807,6 +808,19 @@
             this.deprecatedPiecesToolStripMenuItem.Text = "Show/Hide Deprecated";
             this.deprecatedPiecesToolStripMenuItem.Click += new System.EventHandler(this.deprecatedPiecesToolStripMenuItem_Click);
             // 
+            // toolStripSeparator2
+            // 
+            this.toolStripSeparator2.Name = "toolStripSeparator2";
+            this.toolStripSeparator2.Size = new System.Drawing.Size(403, 6);
+            // 
+            // snapToGridToolStripMenuItem
+            // 
+            this.snapToGridToolStripMenuItem.Name = "snapToGridToolStripMenuItem";
+            this.snapToGridToolStripMenuItem.ShortcutKeyDisplayString = "F9";
+            this.snapToGridToolStripMenuItem.Size = new System.Drawing.Size(406, 34);
+            this.snapToGridToolStripMenuItem.Text = "Snap to Grid";
+            this.snapToGridToolStripMenuItem.Click += new System.EventHandler(this.snapToGridToolStripMenuItem_Click);
+            // 
             // optionsToolStripMenuItem
             // 
             this.optionsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -895,6 +909,14 @@
             this.checkForUpdatesToolStripMenuItem.Size = new System.Drawing.Size(395, 34);
             this.checkForUpdatesToolStripMenuItem.Text = "Check for Updates...";
             this.checkForUpdatesToolStripMenuItem.Click += new System.EventHandler(this.checkForUpdatesToolStripMenuItem_Click);
+            // 
+            // aboutToolStripMenuItem
+            // 
+            this.aboutToolStripMenuItem.Name = "aboutToolStripMenuItem";
+            this.aboutToolStripMenuItem.ShortcutKeyDisplayString = "Ctrl+F11";
+            this.aboutToolStripMenuItem.Size = new System.Drawing.Size(395, 34);
+            this.aboutToolStripMenuItem.Text = "About NeoLemmix Editor";
+            this.aboutToolStripMenuItem.Click += new System.EventHandler(this.aboutToolStripMenuItem_Click);
             // 
             // picLevel
             // 
@@ -3514,27 +3536,6 @@
             this.txtFocus.TabIndex = 37;
             this.txtFocus.TabStop = false;
             this.txtFocus.Text = "asdf";
-            // 
-            // aboutToolStripMenuItem
-            // 
-            this.aboutToolStripMenuItem.Name = "aboutToolStripMenuItem";
-            this.aboutToolStripMenuItem.ShortcutKeyDisplayString = "Ctrl+F11";
-            this.aboutToolStripMenuItem.Size = new System.Drawing.Size(395, 34);
-            this.aboutToolStripMenuItem.Text = "About NeoLemmix Editor";
-            this.aboutToolStripMenuItem.Click += new System.EventHandler(this.aboutToolStripMenuItem_Click);
-            // 
-            // toolStripSeparator2
-            // 
-            this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(403, 6);
-            // 
-            // snapToGridToolStripMenuItem
-            // 
-            this.snapToGridToolStripMenuItem.Name = "snapToGridToolStripMenuItem";
-            this.snapToGridToolStripMenuItem.ShortcutKeyDisplayString = "F9";
-            this.snapToGridToolStripMenuItem.Size = new System.Drawing.Size(406, 34);
-            this.snapToGridToolStripMenuItem.Text = "Snap to Grid";
-            this.snapToGridToolStripMenuItem.Click += new System.EventHandler(this.snapToGridToolStripMenuItem_Click);
             // 
             // NLEditForm
             // 

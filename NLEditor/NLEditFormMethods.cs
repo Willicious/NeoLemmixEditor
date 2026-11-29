@@ -667,7 +667,6 @@ Digger=20";
             if (!string.IsNullOrEmpty(level.FilePathToSave))
             {
                 curSettings.RecentLevels.Add(level.FilePathToSave);
-                curSettings.SaveSettings();
                 UpdateRecentLevelsMenu();
             }
 
@@ -758,7 +757,6 @@ Digger=20";
         private void ClearRecentLevels()
         {
             curSettings.RecentLevels.Clear();
-            curSettings.SaveSettings();
             UpdateRecentLevelsMenu();
         }
 

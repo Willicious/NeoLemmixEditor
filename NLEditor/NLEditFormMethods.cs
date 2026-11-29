@@ -1314,6 +1314,8 @@ Digger=20";
 
                 WriteLevelInfoToForm();
             }
+
+            curSettings.RecentLevels.Add(CurLevel.FilePathToSave);
         }
 
         private async void ShowCleanseLevelsDialog()
@@ -2797,13 +2799,29 @@ Digger=20";
                 if (result == DialogResult.No)
                     templatePath = EnsureUniqueFileName(C.AppPathTemplates, newName, ".template");
             }
-            LevelFile.SaveLevelToFile(templatePath, CurLevel);
 
-            // Save the image with matching name
-            string pngPath = Path.ChangeExtension(templatePath, ".png");
-            SaveLevelBitmapAsImage(pngPath);
+            if (templatePath == null)
+            {
+                MessageBox.Show($"Invalid template path. The template has not been saved", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
-            MessageBox.Show($"Template saved successfully!");
+            try
+            {
+                LevelFile.SaveLevelToFile(templatePath, CurLevel);
+                curSettings.RecentLevels.Add(templatePath);
+
+                // Save the image with matching name
+                string pngPath = Path.ChangeExtension(templatePath, ".png");
+                SaveLevelBitmapAsImage(pngPath);
+
+                MessageBox.Show($"Template saved successfully!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to save template: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void SaveLevelAsImage()

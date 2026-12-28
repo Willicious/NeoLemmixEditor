@@ -59,7 +59,7 @@ namespace NLEditor
         {
             Auto,
             NeoLemmix,
-            NeoLemmixCE
+            NeoLemmixPlus
         }
 
         public class LevelArrangerState
@@ -258,19 +258,19 @@ namespace NLEditor
             radNeoLemmix.Left = groupBoxColumnLeft + radPlayerAuto.Width - 16;
             radNeoLemmix.CheckedChanged += new EventHandler(DefaultPlayer_CheckedChanged);
 
-            RadioButton radNeoLemmixCE = new RadioButton();
-            radNeoLemmixCE.Name = "radNeoLemmixCE";
-            radNeoLemmixCE.AutoSize = true;
-            radNeoLemmixCE.CheckAlign = ContentAlignment.MiddleLeft;
-            radNeoLemmixCE.Checked = CurrentDefaultPlayer == DefaultPlayer.NeoLemmixCE;
-            radNeoLemmixCE.Text = "NeoLemmix CE";
-            radNeoLemmixCE.Top = groupBoxTop;
-            radNeoLemmixCE.Left = groupBoxColumnLeft + radPlayerAuto.Width + radNeoLemmix.Width;
-            radNeoLemmixCE.CheckedChanged += new EventHandler(DefaultPlayer_CheckedChanged);
+            RadioButton radNeoLemmixPlus = new RadioButton();
+            radNeoLemmixPlus.Name = "radNeoLemmixPlus";
+            radNeoLemmixPlus.AutoSize = true;
+            radNeoLemmixPlus.CheckAlign = ContentAlignment.MiddleLeft;
+            radNeoLemmixPlus.Checked = CurrentDefaultPlayer == DefaultPlayer.NeoLemmixPlus;
+            radNeoLemmixPlus.Text = "NeoLemmix Plus";
+            radNeoLemmixPlus.Top = groupBoxTop;
+            radNeoLemmixPlus.Left = groupBoxColumnLeft + radPlayerAuto.Width + radNeoLemmix.Width;
+            radNeoLemmixPlus.CheckedChanged += new EventHandler(DefaultPlayer_CheckedChanged);
 
             groupDefaultPlayer.Controls.Add(radPlayerAuto);
             groupDefaultPlayer.Controls.Add(radNeoLemmix);
-            groupDefaultPlayer.Controls.Add(radNeoLemmixCE);
+            groupDefaultPlayer.Controls.Add(radNeoLemmixPlus);
 
             // =========================== Saving Options GroupBox =========================== //
 
@@ -674,8 +674,8 @@ namespace NLEditor
                     case "radNeoLemmix":
                         CurrentDefaultPlayer = DefaultPlayer.NeoLemmix;
                         break;
-                    case "radNeoLemmixCE":
-                        CurrentDefaultPlayer = DefaultPlayer.NeoLemmixCE;
+                    case "radNeoLemmixPlus":
+                        CurrentDefaultPlayer = DefaultPlayer.NeoLemmixPlus;
                         break;
                 }
             }
@@ -1048,8 +1048,8 @@ namespace NLEditor
                         case "DEFAULTPLAYER":
                             {
                                 var modeText = line.Text.Trim().ToUpperInvariant();
-                                if (modeText == "NEOLEMMIXCE")
-                                    CurrentDefaultPlayer = DefaultPlayer.NeoLemmixCE;
+                                if (modeText == "NEOLEMMIXPLUS")
+                                    CurrentDefaultPlayer = DefaultPlayer.NeoLemmixPlus;
                                 else if (modeText == "NEOLEMMIX")
                                     CurrentDefaultPlayer = DefaultPlayer.NeoLemmix;
                                 else // Default to Auto

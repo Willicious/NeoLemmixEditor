@@ -116,7 +116,7 @@ namespace NLEditor
             WriteBoldText(richTextBox, "\n• Global/Special Backgrounds"); richTextBox.AppendText(" - (hotfixed in 2.3.1)\n");
             richTextBox.AppendText(" • The background tiles from 'special' (amiga_blue and dos_black) are now available globally.\n");
             richTextBox.AppendText(" • The background tiles from 'proxima_tile' are matched to their associated 'orig_*' and 'ohno_*' styles.\n");
-            richTextBox.AppendText(" • PLEASE NOTE - The tiles previously in CE versions of 'orig_*' and 'ohno_*' have now been removed to avoid duplication. They can still be accessed from these styles as before, but now point to the relevant background tile in 'proxima_tile'. This is to ensure cross-compatibility with the NeoLemmix styles.\n");
+            richTextBox.AppendText(" • PLEASE NOTE - The tiles previously in NL+ versions of 'orig_*' and 'ohno_*' have now been removed to avoid duplication. They can still be accessed from these styles as before, but now point to the relevant background tile in 'proxima_tile'. This is to ensure cross-compatibility with the NeoLemmix styles.\n");
 
             WriteBoldText(richTextBox, "\n• Piece Highlight\n");
             richTextBox.AppendText(" • When loading a style from a selected piece (from the button on the Pieces tab), the piece is now highlighted in the Piece Browser.\n");
@@ -185,7 +185,7 @@ namespace NLEditor
             richTextBox.AppendText(" • Added a setting which automatically applies a default author name when a new level is created\n");
 
             WriteBoldText(richTextBox, "\n• Default Playtest Player\n");
-            richTextBox.AppendText(" • Added a setting to choose between NeoLemmixCE.exe, NeoLemmix.exe, or Auto (checks for both) when playtesting a level\n");
+            richTextBox.AppendText(" • Added a setting to choose between NeoLemmixPlus.exe, NeoLemmix.exe, or Auto (checks for both) when playtesting a level\n");
 
             WriteBoldText(richTextBox, "\n• Misc UI\n");
             richTextBox.AppendText(" • Improved/fixed layout of corner text (in both docked and windowed Level Arranger).\n");
@@ -440,7 +440,7 @@ namespace NLEditor
 
             WriteBoldText(richTextBox, "• Flipped/Inverted/Rotated Pieces\n");
             richTextBox.AppendText(" • Fixed trigger area repositionings for flipped/inverted/rotated objects\n");
-            richTextBox.AppendText(" • When flipping a hatch horizontally, the Flip Offset value is calculated and written to the level file so the Player (NLCE Only) can match its position as seen in the Editor)\n");
+            richTextBox.AppendText(" • When flipping a hatch horizontally, the Flip Offset value is calculated and written to the level file so the Player (NL+ Only) can match its position as seen in the Editor)\n");
         }
 
         /// <summary>

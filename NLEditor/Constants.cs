@@ -43,7 +43,7 @@ namespace NLEditor
         public static string AppPathCustomSkillsets => AppPathSettings + "NLEditorCustomSkillsets.ini";
         public static string AppPathPlayerSettings => AppPathSettings + "settings.ini";
         public static string AppPathNeoLemmix => AppPath + "NeoLemmix.exe";
-        public static string AppPathNeoLemmixCE => AppPath + "NeoLemmixCE.exe";
+        public static string AppPathNeoLemmixPlus => AppPath + "NeoLemmixPlus.exe";
 
         public static char DirSep => System.IO.Path.DirectorySeparatorChar;
         public static string NewLine => Environment.NewLine;

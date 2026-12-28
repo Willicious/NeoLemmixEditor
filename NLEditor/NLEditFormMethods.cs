@@ -1467,16 +1467,16 @@ Digger=20";
             string enginePath;
             string engineName;
 
-            if (curSettings.CurrentDefaultPlayer == Settings.DefaultPlayer.NeoLemmixCE)
+            if (curSettings.CurrentDefaultPlayer == Settings.DefaultPlayer.NeoLemmixPlus)
             {
-                if (File.Exists(C.AppPathNeoLemmixCE))
+                if (File.Exists(C.AppPathNeoLemmixPlus))
                 {
-                    enginePath = C.AppPathNeoLemmixCE;
-                    engineName = "NeoLemmixCE.exe";
+                    enginePath = C.AppPathNeoLemmixPlus;
+                    engineName = "NeoLemmixPlus.exe";
                 }
                 else
                 {
-                    MessageBox.Show("Could not find NeoLemmixCE.exe in app directory");
+                    MessageBox.Show("Could not find NeoLemmixPlus.exe in app directory");
                     return;
                 }
             }
@@ -1495,10 +1495,10 @@ Digger=20";
             }
             else // Auto
             {
-                if (File.Exists(C.AppPathNeoLemmixCE))
+                if (File.Exists(C.AppPathNeoLemmixPlus))
                 {
-                    enginePath = C.AppPathNeoLemmixCE;
-                    engineName = "NeoLemmixCE.exe";
+                    enginePath = C.AppPathNeoLemmixPlus;
+                    engineName = "NeoLemmixPlus.exe";
                 }
                 else
                 {

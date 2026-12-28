@@ -55,13 +55,6 @@ namespace NLEditor
             ShowData,
         }
 
-        public enum DefaultPlayer
-        {
-            Auto,
-            NeoLemmix,
-            NeoLemmixPlus
-        }
-
         public class LevelArrangerState
         {
             public bool IsOpen { get; set; }
@@ -85,7 +78,6 @@ namespace NLEditor
         public string DefaultAuthorName { get; private set; }
         public string DefaultTemplate { get; set; }
         public bool OpenTemplatesAtStartup { get; set; }
-        public DefaultPlayer CurrentDefaultPlayer { get; private set; }
         public bool AutoPinOGStyles { get; set; }
         public bool ShowRandomButton { get; set; }
         public bool PreferObjectName { get; private set; }
@@ -128,7 +120,6 @@ namespace NLEditor
             DefaultAuthorName = string.Empty;
             DefaultTemplate = string.Empty;
             OpenTemplatesAtStartup = true;
-            CurrentDefaultPlayer = DefaultPlayer.Auto;
             CurrentPieceBrowserMode = PieceBrowserMode.ShowData;
             CurrentTriggerAreaColor = TriggerAreaColor.Pink;
             AutoPinOGStyles = true;
@@ -193,13 +184,13 @@ namespace NLEditor
         public void OpenSettingsWindow()
         {
             int formWidth = 650;
-            int formHeight = 470;
+            int formHeight = 400;
             int columnLeft = 30;
             int columnRight = 340;
             int groupBoxTop = 20;
             int groupBoxColumnLeft = 16;
             int groupBoxColumnRight = 208;
-            int buttonsTop = 420;
+            int buttonsTop = 350;
 
             settingsForm = new EscExitForm();
             settingsForm.StartPosition = FormStartPosition.CenterScreen;
@@ -227,56 +218,11 @@ namespace NLEditor
             textAuthorName.Left = labelAuthorName.Right + 10;
             textAuthorName.Width = 170;
 
-            // ======================= Default Player GroupBox ======================== //
-
-            GroupBox groupDefaultPlayer = new GroupBox();
-            groupDefaultPlayer.Text = "Default Player";
-            groupDefaultPlayer.Top = 60;
-            groupDefaultPlayer.Left = columnLeft;
-            groupDefaultPlayer.Width = 280;
-            groupDefaultPlayer.Height = 50;
-
-            RadioButton radPlayerAuto = new RadioButton();
-            radPlayerAuto.Name = "radPlayerAuto";
-            radPlayerAuto.AutoSize = true;
-            radPlayerAuto.Width = 80;
-            radPlayerAuto.CheckAlign = ContentAlignment.MiddleLeft;
-            radPlayerAuto.Checked = CurrentDefaultPlayer == DefaultPlayer.Auto;
-            radPlayerAuto.Text = "Auto";
-            radPlayerAuto.Top = groupBoxTop;
-            radPlayerAuto.Left = groupBoxColumnLeft;
-            radPlayerAuto.CheckedChanged += new EventHandler(DefaultPlayer_CheckedChanged);
-
-            RadioButton radNeoLemmix = new RadioButton();
-            radNeoLemmix.Name = "radNeoLemmix";
-            radNeoLemmix.AutoSize = true;
-            radNeoLemmix.Width = 80;
-            radNeoLemmix.CheckAlign = ContentAlignment.MiddleLeft;
-            radNeoLemmix.Checked = CurrentDefaultPlayer == DefaultPlayer.NeoLemmix;
-            radNeoLemmix.Text = "NeoLemmix";
-            radNeoLemmix.Top = groupBoxTop;
-            radNeoLemmix.Left = groupBoxColumnLeft + radPlayerAuto.Width - 16;
-            radNeoLemmix.CheckedChanged += new EventHandler(DefaultPlayer_CheckedChanged);
-
-            RadioButton radNeoLemmixPlus = new RadioButton();
-            radNeoLemmixPlus.Name = "radNeoLemmixPlus";
-            radNeoLemmixPlus.AutoSize = true;
-            radNeoLemmixPlus.CheckAlign = ContentAlignment.MiddleLeft;
-            radNeoLemmixPlus.Checked = CurrentDefaultPlayer == DefaultPlayer.NeoLemmixPlus;
-            radNeoLemmixPlus.Text = "NeoLemmix Plus";
-            radNeoLemmixPlus.Top = groupBoxTop;
-            radNeoLemmixPlus.Left = groupBoxColumnLeft + radPlayerAuto.Width + radNeoLemmix.Width;
-            radNeoLemmixPlus.CheckedChanged += new EventHandler(DefaultPlayer_CheckedChanged);
-
-            groupDefaultPlayer.Controls.Add(radPlayerAuto);
-            groupDefaultPlayer.Controls.Add(radNeoLemmix);
-            groupDefaultPlayer.Controls.Add(radNeoLemmixPlus);
-
             // =========================== Saving Options GroupBox =========================== //
 
             GroupBox groupSavingOptions = new GroupBox();
             groupSavingOptions.Text = "Level Saving Options";
-            groupSavingOptions.Top = 130;
+            groupSavingOptions.Top = 60;
             groupSavingOptions.Left = columnLeft;
             groupSavingOptions.Width = 280;
             groupSavingOptions.Height = 110;
@@ -357,7 +303,7 @@ namespace NLEditor
 
             GroupBox groupPieceBrowserMode = new GroupBox();
             groupPieceBrowserMode.Text = "Piece Browser";
-            groupPieceBrowserMode.Top = 260;
+            groupPieceBrowserMode.Top = 190;
             groupPieceBrowserMode.Left = columnLeft;
             groupPieceBrowserMode.Width = 280;
             groupPieceBrowserMode.Height = 140;
@@ -435,7 +381,7 @@ namespace NLEditor
 
             GroupBox groupSnapToGrid = new GroupBox();
             groupSnapToGrid.Text = "Grid Settings";
-            groupSnapToGrid.Top = 60;
+            groupSnapToGrid.Top = 30;
             groupSnapToGrid.Left = columnRight;
             groupSnapToGrid.Width = 280;
             groupSnapToGrid.Height = 80;
@@ -492,7 +438,7 @@ namespace NLEditor
 
             GroupBox groupOtherSettings = new GroupBox();
             groupOtherSettings.Text = "Other Settings";
-            groupOtherSettings.Top = 160;
+            groupOtherSettings.Top = 130;
             groupOtherSettings.Left = columnRight;
             groupOtherSettings.Width = 280;
             groupOtherSettings.Height = 200;
@@ -625,7 +571,6 @@ namespace NLEditor
             settingsForm.Controls.Add(labelAuthorName);
             settingsForm.Controls.Add(textAuthorName);
 
-            settingsForm.Controls.Add(groupDefaultPlayer);
             settingsForm.Controls.Add(groupPieceBrowserMode);
             settingsForm.Controls.Add(groupSavingOptions);
             settingsForm.Controls.Add(groupSnapToGrid);
@@ -660,27 +605,6 @@ namespace NLEditor
             doSaveSettings = false;
             settingChanged = false;
             settingsForm.Close();
-        }
-
-        private void DefaultPlayer_CheckedChanged(object sender, EventArgs e)
-        {
-            if (sender is RadioButton rb && rb.Checked)
-            {
-                switch (rb.Name)
-                {
-                    case "radPlayerAuto":
-                        CurrentDefaultPlayer = DefaultPlayer.Auto;
-                        break;
-                    case "radNeoLemmix":
-                        CurrentDefaultPlayer = DefaultPlayer.NeoLemmix;
-                        break;
-                    case "radNeoLemmixPlus":
-                        CurrentDefaultPlayer = DefaultPlayer.NeoLemmixPlus;
-                        break;
-                }
-            }
-
-            settingChanged = true;
         }
 
         private void PieceBrowserMode_CheckedChanged(object sender, EventArgs e)
@@ -1045,17 +969,6 @@ namespace NLEditor
                                 OpenTemplatesAtStartup = (line.Text.Trim().ToUpper() == "TRUE");
                                 break;
                             }
-                        case "DEFAULTPLAYER":
-                            {
-                                var modeText = line.Text.Trim().ToUpperInvariant();
-                                if (modeText == "NEOLEMMIXPLUS")
-                                    CurrentDefaultPlayer = DefaultPlayer.NeoLemmixPlus;
-                                else if (modeText == "NEOLEMMIX")
-                                    CurrentDefaultPlayer = DefaultPlayer.NeoLemmix;
-                                else // Default to Auto
-                                    CurrentDefaultPlayer = DefaultPlayer.Auto;
-                                break;
-                            }
                         case "PIECEBROWSERMODE":
                             {
                                 var modeText = line.Text.Trim().ToUpperInvariant();
@@ -1310,7 +1223,6 @@ namespace NLEditor
                 settingsFile.WriteLine(" DefaultAuthorName      " + DefaultAuthorName);
                 settingsFile.WriteLine(" DefaultTemplate        " + DefaultTemplate);
                 settingsFile.WriteLine(" OpenTemplatesAtStartup " + (OpenTemplatesAtStartup ? "True" : "False"));
-                settingsFile.WriteLine(" DefaultPlayer          " + CurrentDefaultPlayer.ToString());
                 settingsFile.WriteLine(" KeepPlaytestReplays    " + (KeepPlaytestReplays ? "True" : "False"));
                 settingsFile.WriteLine(" ValidateWhenSaving     " + (ValidateWhenSaving ? "True" : "False"));
                 settingsFile.WriteLine(" Autosave               " + AutosaveFrequency.ToString());
